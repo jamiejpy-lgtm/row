@@ -458,145 +458,706 @@ main {
   <!-- ===== WHOOP card ===== -->
   <style>
     .whoop-section { margin-bottom: 32px; }
-    .whoop-card { padding: 22px 22px 18px; background: rgba(255,255,255,0.025); border: 1px solid transparent; border-radius: 22px; box-shadow: 0 1px 0 0 rgba(255,255,255,0.06) inset, 0 12px 40px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.25); }
+    .whoop-card {
+      --good: #6BE3A4; --watch: #F2C063; --bad: #FF6B6B;
+      padding: 22px 22px 18px; background: rgba(255,255,255,0.025);
+      border: 1px solid transparent; border-radius: 22px;
+      box-shadow: 0 1px 0 0 rgba(255,255,255,0.06) inset, 0 12px 40px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.25);
+      transition: box-shadow 0.3s;
+    }
+    .whoop-card:hover { box-shadow: 0 1px 0 0 rgba(255,255,255,0.08) inset, 0 18px 50px rgba(0,0,0,0.50); }
+
+    /* Brand */
     .whoop-brand { display: inline-flex; align-items: center; gap: 8px; }
     .whoop-brand-mark { width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; color: #0A0A0B; font-weight: 900; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; letter-spacing: -0.04em; box-shadow: 0 0 12px rgba(255,255,255,0.20); }
     .whoop-brand-text { font-weight: 800; font-size: 13px; letter-spacing: 0.18em; color: var(--text-primary); }
+
+    /* Disconnected */
     .whoop-disconnected { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 8px 8px; gap: 6px; }
     .whoop-disconnected .whoop-brand { margin-bottom: 14px; }
     .whoop-disconnected-title { font-size: 22px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; margin-top: 2px; }
     .whoop-disconnected-sub { font-size: 13px; color: var(--text-tertiary); max-width: 280px; line-height: 1.5; margin-bottom: 18px; }
-    .whoop-connect-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.85); background: linear-gradient(180deg, #FFFFFF 0%, #E8E5DD 100%); color: #0A0A0B; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: transform 0.12s, box-shadow 0.18s, background 0.18s; box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 6px 20px rgba(0,0,0,0.45); }
-    .whoop-connect-btn:hover { background: linear-gradient(180deg, #FFFFFF 0%, #F2F0EA 100%); transform: translateY(-1px); }
-    .whoop-conn-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
-    .whoop-conn-actions { display:flex; align-items:center; gap:8px; }
-    .whoop-refresh-btn { width:30px; height:30px; border-radius:50%; background:transparent; border:1px solid rgba(255,255,255,0.10); color:var(--text-tertiary); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:color 0.15s, border-color 0.15s, transform 0.4s; }
-    .whoop-refresh-btn:hover { color:var(--text-primary); border-color:rgba(255,255,255,0.20); }
-    .whoop-refresh-btn.is-spinning { transform:rotate(360deg); }
-    .whoop-disc-btn { background:transparent; border:1px solid rgba(255,255,255,0.10); color:var(--text-tertiary); padding:6px 12px; border-radius:999px; cursor:pointer; font-family:inherit; font-size:11px; letter-spacing:0.04em; }
-    .whoop-disc-btn:hover { color:var(--text-secondary); border-color:rgba(255,255,255,0.20); }
-    .whoop-err { background:rgba(255,107,107,0.08); border:1px solid rgba(255,107,107,0.28); color:#FF8A8A; padding:10px 12px; border-radius:10px; font-size:11.5px; font-family:var(--font-mono); margin-bottom:14px; }
-    .whoop-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
-    @media (max-width: 480px) { .whoop-grid { grid-template-columns:repeat(2, 1fr); } }
-    .whoop-cell { background:rgba(255,255,255,0.025); border:1px solid transparent; border-radius:12px; padding:14px 12px; text-align:center; }
-    .whoop-cell-label { font-size:10px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.14em; font-weight:700; margin-bottom:6px; }
-    .whoop-cell-val { font-size:22px; font-weight:700; color:var(--text-primary); font-variant-numeric:tabular-nums; letter-spacing:-0.03em; line-height:1; }
-    .whoop-cell-sub { font-size:10px; color:var(--text-tertiary); margin-top:5px; font-variant-numeric:tabular-nums; font-family:var(--font-mono); }
+    .whoop-connect-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.85); background: linear-gradient(180deg, #FFFFFF 0%, #E8E5DD 100%); color: #0A0A0B; font-family: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: 0.005em; cursor: pointer; transition: transform 0.12s, box-shadow 0.18s, background 0.18s; box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 6px 20px rgba(0,0,0,0.45); }
+    .whoop-connect-btn:hover { background: linear-gradient(180deg, #FFFFFF 0%, #F2F0EA 100%); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 8px 24px rgba(0,0,0,0.55); }
+    .whoop-connect-btn:active { transform: translateY(0) scale(0.98); }
+    .whoop-auth-status { font-size: 11px; color: var(--text-tertiary); margin-top: 12px; min-height: 14px; font-style: italic; letter-spacing: 0.005em; }
+    .whoop-auth-status.is-error { color: #FF8A8A; font-style: normal; }
+
+    /* Connected header */
+    .whoop-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .whoop-live-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--good); margin-left: 4px; }
+    .whoop-live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; animation: whoop-pulse 1.6s ease-in-out infinite; }
+    .whoop-live-tag.is-stale { color: var(--text-tertiary); }
+    .whoop-live-tag.is-stale .whoop-live-dot { animation: none; box-shadow: none; }
+    @keyframes whoop-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
+    .whoop-header-right { display: flex; align-items: center; gap: 10px; }
+    .whoop-updated { font-size: 11px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; font-family: var(--font-mono); letter-spacing: 0.005em; }
+    .whoop-refresh-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text-secondary); cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; transition: background 0.18s, border-color 0.18s, color 0.18s; flex-shrink: 0; }
+    .whoop-refresh-btn:hover { background: rgba(255,255,255,0.10); border-color: var(--border-strong); color: var(--text-primary); }
+    .whoop-refresh-btn svg { display: block; }
+    .whoop-refresh-btn.is-spinning svg { animation: whoop-spin 0.9s linear infinite; }
+    @keyframes whoop-spin { to { transform: rotate(360deg); } }
+    .whoop-err { background: rgba(255,107,107,0.08); border: 1px solid rgba(255,107,107,0.28); color: #FF8A8A; padding: 10px 12px; border-radius: 10px; font-size: 11.5px; font-family: var(--font-mono); margin-bottom: 14px; }
+
+    /* Calibrating */
+    .whoop-calibrating { display: flex; align-items: center; gap: 8px; padding: 9px 14px; margin-bottom: 16px; background: rgba(242,192,99,0.08); border: 1px solid rgba(242,192,99,0.28); border-radius: 10px; color: var(--watch); font-size: 11.5px; font-weight: 500; letter-spacing: 0.005em; }
+    .whoop-cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--watch); box-shadow: 0 0 8px rgba(242,192,99,0.55); animation: whoop-pulse 1.6s ease-in-out infinite; flex-shrink: 0; }
+
+    /* Recovery ring */
+    .whoop-ring-wrap { position: relative; width: 240px; max-width: 78%; margin: 0 auto 24px; aspect-ratio: 1; }
+    .whoop-ring { width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 24px rgba(255,255,255,0.05)); }
+    .whoop-ring-track { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 12; }
+    .whoop-ring-fill { fill: none; stroke: #FFFFFF; stroke-width: 12; stroke-linecap: round; stroke-dasharray: 603.19; stroke-dashoffset: 603.19; transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s, filter 0.4s; }
+    .whoop-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+    .whoop-ring-num { font-size: 60px; font-weight: 700; letter-spacing: -0.04em; color: var(--text-primary); line-height: 1; font-variant-numeric: tabular-nums; }
+    .whoop-ring-unit { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-tertiary); margin-top: 10px; }
+    .whoop-ring-label { font-size: 12.5px; font-weight: 600; margin-top: 6px; letter-spacing: -0.005em; }
+
+    /* Sleep stages */
+    .whoop-stages { margin-bottom: 22px; padding-top: 22px; border-top: 1px solid var(--border-soft); }
+    .whoop-stages-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .whoop-stages-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-tertiary); }
+    .whoop-stages-meta { font-size: 11px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+    .whoop-stages-bar { display: flex; height: 10px; background: rgba(255,255,255,0.04); border-radius: 999px; overflow: hidden; margin-bottom: 12px; border: 1px solid var(--border-soft); }
+    .whoop-stage { height: 100%; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .whoop-stage-rem, .whoop-stages-dot.d-rem { background: #FFFFFF; }
+    .whoop-stage-deep, .whoop-stages-dot.d-deep { background: #B8B6B0; }
+    .whoop-stage-light, .whoop-stages-dot.d-light { background: #76746E; }
+    .whoop-stage-awake, .whoop-stages-dot.d-awake { background: #38362F; }
+    .whoop-stages-legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .whoop-stages-leg { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary); font-weight: 500; }
+    .whoop-stages-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+    .whoop-stages-dot.d-awake { border: 1px solid var(--border-strong); }
+    .whoop-stages-num { margin-left: auto; color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 11px; }
+
+    /* Stats grid */
+    .whoop-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 22px; border-top: 1px solid var(--border-soft); }
+    .whoop-stat { position: relative; background: rgba(255,255,255,0.025); border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px 10px; text-align: center; transition: background 0.18s, border-color 0.18s; }
+    .whoop-stat:hover { background: rgba(255,255,255,0.05); border-color: var(--border); }
+    .whoop-stat-label { font-size: 10px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; margin-bottom: 8px; }
+    .whoop-stat-value { font-size: 22px; font-weight: 700; color: var(--text-primary); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+    .whoop-stat-sub { font-size: 10px; color: var(--text-tertiary); margin-top: 5px; font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+    /* Biomarkers */
+    .whoop-bio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .whoop-bio-item { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 11px 12px; background: rgba(255,255,255,0.025); border: 1px solid var(--border-soft); border-radius: 12px; text-align: center; transition: background 0.18s, border-color 0.18s; }
+    .whoop-bio-item:hover { background: rgba(255,255,255,0.05); border-color: var(--border); }
+    .whoop-bio-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-tertiary); }
+    .whoop-bio-val { font-size: 14px; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+    /* Zone dots */
+    .whoop-zone { position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.12); transition: background 0.3s, box-shadow 0.3s; }
+    .whoop-zone.z-good { background: #6BE3A4; box-shadow: 0 0 7px rgba(107,227,164,0.55); }
+    .whoop-zone.z-norm { background: rgba(255,255,255,0.30); }
+    .whoop-zone.z-warn { background: #F2C063; box-shadow: 0 0 7px rgba(242,192,99,0.55); }
+    .whoop-zone.z-bad  { background: #FF8A8A; box-shadow: 0 0 7px rgba(255,138,138,0.55); }
+    .whoop-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 14px; padding: 10px 12px; background: rgba(255,255,255,0.02); border-radius: 999px; border: 1px solid var(--border-soft); }
+    .whoop-legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.04em; }
+    .whoop-legend-item .whoop-zone { position: static; display: inline-block; }
+
+    /* Today's call */
+    .whoop-verdict { margin-top: 18px; padding: 16px 18px; background: rgba(255,255,255,0.025); border: 1px solid var(--border-soft); border-left: 2px solid rgba(255,255,255,0.40); border-radius: 0 12px 12px 0; }
+    .whoop-verdict-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .whoop-verdict-eyebrow { font-size: 10px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.18em; font-weight: 700; }
+    .whoop-verdict-badge { font-size: 9.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid; }
+    .whoop-verdict-headline { font-size: 15px; font-weight: 600; color: var(--text-primary); line-height: 1.4; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .whoop-verdict-reasons { font-size: 12.5px; color: var(--text-secondary); line-height: 1.65; }
+    .whoop-verdict-reasons div::before { content: '· '; color: var(--text-tertiary); }
+    .whoop-verdict-avoid { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-strong); }
+    .whoop-verdict-avoid-label { color: #FF8A8A; font-weight: 700; }
+
+    /* Disconnect */
+    .whoop-disconnect-btn { display: block; margin: 16px auto 0; padding: 7px 14px; background: transparent; border: 1px solid transparent; color: var(--text-tertiary); font-size: 11px; font-family: inherit; font-weight: 500; letter-spacing: 0.04em; border-radius: 999px; cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+    .whoop-disconnect-btn:hover { color: var(--text-secondary); border-color: var(--border); }
+
+    @media (max-width: 480px) {
+      .whoop-stats { grid-template-columns: repeat(2, 1fr); }
+      .whoop-stat-value { font-size: 20px; }
+      .whoop-stages-legend { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 380px) { .whoop-bio { grid-template-columns: 1fr; } }
   </style>
+
   <div class="whoop-section">
     <div class="section-title">Whoop</div>
     <div class="whoop-card">
+
+      <!-- ===== DISCONNECTED ===== -->
       <div id="whoopDisconnected" class="whoop-disconnected">
-        <div class="whoop-brand"><span class="whoop-brand-mark">W</span><span class="whoop-brand-text">WHOOP</span></div>
+        <div class="whoop-brand">
+          <span class="whoop-brand-mark">W</span>
+          <span class="whoop-brand-text">WHOOP</span>
+        </div>
         <div class="whoop-disconnected-title">Not connected</div>
         <div class="whoop-disconnected-sub">Link your account to see live recovery, sleep, and strain.</div>
-        <button id="whoopConnectBtn" class="whoop-connect-btn" type="button">Connect WHOOP</button>
+        <button id="whoopConnectBtn" class="whoop-connect-btn" type="button">
+          Connect WHOOP
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 5 20 12 13 19"/>
+          </svg>
+        </button>
+        <div id="whoopAuthStatus" class="whoop-auth-status"></div>
       </div>
+
+      <!-- ===== CONNECTED ===== -->
       <div id="whoopConnected" class="whoop-connected" style="display:none">
-        <div class="whoop-conn-head">
-          <div class="whoop-brand"><span class="whoop-brand-mark">W</span><span class="whoop-brand-text">WHOOP</span></div>
-          <div class="whoop-conn-actions">
-            <button id="whoopRefreshBtn" type="button" class="whoop-refresh-btn" aria-label="Refresh"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M20.49 15A9 9 0 1 1 5.64 5.64L23 10"/></svg></button>
-            <button id="whoopDisconnectBtn" type="button" class="whoop-disc-btn">Disconnect</button>
+        <div class="whoop-header">
+          <div class="whoop-brand">
+            <span class="whoop-brand-mark">W</span>
+            <span class="whoop-brand-text">WHOOP</span>
+            <span id="whoopLiveTag" class="whoop-live-tag"><span class="whoop-live-dot"></span><span id="whoopLiveText">live</span></span>
+          </div>
+          <div class="whoop-header-right">
+            <span id="whoopUpdated" class="whoop-updated">loading…</span>
+            <button id="whoopRefreshBtn" class="whoop-refresh-btn" type="button" title="Refresh" aria-label="Refresh">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 4v6h-6"/><path d="M20.49 15A9 9 0 1 1 5.64 5.64L23 10"/>
+              </svg>
+            </button>
           </div>
         </div>
+
         <div id="whoopErr" class="whoop-err" style="display:none"></div>
-        <div class="whoop-grid">
-          <div class="whoop-cell"><div class="whoop-cell-label">Recovery</div><div id="whoopRecovery" class="whoop-cell-val">—</div><div id="whoopRecoverySub" class="whoop-cell-sub">—</div></div>
-          <div class="whoop-cell"><div class="whoop-cell-label">Sleep</div><div id="whoopSleep" class="whoop-cell-val">—</div><div id="whoopSleepSub" class="whoop-cell-sub">—</div></div>
-          <div class="whoop-cell"><div class="whoop-cell-label">Strain</div><div id="whoopStrain" class="whoop-cell-val">—</div><div class="whoop-cell-sub">today</div></div>
-          <div class="whoop-cell"><div class="whoop-cell-label">HRV</div><div id="whoopHrv" class="whoop-cell-val">—</div><div class="whoop-cell-sub">ms</div></div>
-          <div class="whoop-cell"><div class="whoop-cell-label">RHR</div><div id="whoopRhr" class="whoop-cell-val">—</div><div class="whoop-cell-sub">bpm</div></div>
-          <div class="whoop-cell"><div class="whoop-cell-label">Resp</div><div id="whoopResp" class="whoop-cell-val">—</div><div class="whoop-cell-sub">rpm</div></div>
+
+        <div id="whoopCalibrating" class="whoop-calibrating" style="display:none">
+          <span class="whoop-cal-dot"></span>
+          WHOOP is still calibrating — early scores may shift over the next few weeks
         </div>
+
+        <div id="whoopRecoveryCard" class="whoop-ring-wrap">
+          <svg class="whoop-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="whoop-ring-track" cx="110" cy="110" r="96" />
+            <circle class="whoop-ring-fill"  cx="110" cy="110" r="96" id="whoopRecoveryRingFill" />
+          </svg>
+          <div class="whoop-ring-center">
+            <div id="whoopRecoveryScore" class="whoop-ring-num">—</div>
+            <div class="whoop-ring-unit">recovery</div>
+            <div id="whoopRecoveryLabel" class="whoop-ring-label">—</div>
+          </div>
+        </div>
+
+        <div id="whoopStages" class="whoop-stages" style="display:none">
+          <div class="whoop-stages-head">
+            <span class="whoop-stages-eyebrow">Sleep stages</span>
+            <span class="whoop-stages-meta" id="whoopStagesMeta"></span>
+          </div>
+          <div class="whoop-stages-bar">
+            <div class="whoop-stage whoop-stage-rem"   id="whoopStageRem"   style="width:0%"></div>
+            <div class="whoop-stage whoop-stage-deep"  id="whoopStageDeep"  style="width:0%"></div>
+            <div class="whoop-stage whoop-stage-light" id="whoopStageLight" style="width:0%"></div>
+            <div class="whoop-stage whoop-stage-awake" id="whoopStageAwake" style="width:0%"></div>
+          </div>
+          <div class="whoop-stages-legend">
+            <div class="whoop-stages-leg"><span class="whoop-stages-dot d-rem"></span>REM <span id="whoopStageRemTxt" class="whoop-stages-num">—</span></div>
+            <div class="whoop-stages-leg"><span class="whoop-stages-dot d-deep"></span>Deep <span id="whoopStageDeepTxt" class="whoop-stages-num">—</span></div>
+            <div class="whoop-stages-leg"><span class="whoop-stages-dot d-light"></span>Light <span id="whoopStageLightTxt" class="whoop-stages-num">—</span></div>
+            <div class="whoop-stages-leg"><span class="whoop-stages-dot d-awake"></span>Awake <span id="whoopStageAwakeTxt" class="whoop-stages-num">—</span></div>
+          </div>
+        </div>
+
+        <div class="whoop-stats">
+          <div class="whoop-stat">
+            <span class="whoop-zone" id="whoopZoneSleep" title=""></span>
+            <div class="whoop-stat-label">Sleep</div>
+            <div class="whoop-stat-value" id="whoopSleepScore">—</div>
+            <div class="whoop-stat-sub" id="whoopSleepDuration">—</div>
+          </div>
+          <div class="whoop-stat">
+            <span class="whoop-zone" id="whoopZoneStrain" title=""></span>
+            <div class="whoop-stat-label">Strain</div>
+            <div class="whoop-stat-value" id="whoopStrain">—</div>
+            <div class="whoop-stat-sub" id="whoopStrainDay">today</div>
+          </div>
+          <div class="whoop-stat">
+            <span class="whoop-zone" id="whoopZoneHrv" title=""></span>
+            <div class="whoop-stat-label">HRV</div>
+            <div class="whoop-stat-value" id="whoopHrv">—</div>
+            <div class="whoop-stat-sub" id="whoopHrvSub">ms</div>
+          </div>
+          <div class="whoop-stat">
+            <span class="whoop-zone" id="whoopZoneRhr" title=""></span>
+            <div class="whoop-stat-label">RHR</div>
+            <div class="whoop-stat-value" id="whoopRhr">—</div>
+            <div class="whoop-stat-sub" id="whoopRhrSub">bpm</div>
+          </div>
+        </div>
+
+        <div id="whoopBio" class="whoop-bio" style="display:none">
+          <div class="whoop-bio-item">
+            <span class="whoop-zone" id="whoopZoneSkin" title=""></span>
+            <span class="whoop-bio-label">Skin temp</span>
+            <span class="whoop-bio-val" id="whoopSkinTemp">—</span>
+          </div>
+          <div class="whoop-bio-item">
+            <span class="whoop-zone" id="whoopZoneSpo2" title=""></span>
+            <span class="whoop-bio-label">Blood O₂</span>
+            <span class="whoop-bio-val" id="whoopSpo2">—</span>
+          </div>
+          <div class="whoop-bio-item">
+            <span class="whoop-zone" id="whoopZoneResp" title=""></span>
+            <span class="whoop-bio-label">Resp rate</span>
+            <span class="whoop-bio-val" id="whoopResp">—</span>
+          </div>
+        </div>
+
+        <div class="whoop-legend">
+          <span class="whoop-legend-item"><span class="whoop-zone z-good"></span>Good</span>
+          <span class="whoop-legend-item"><span class="whoop-zone z-norm"></span>Normal</span>
+          <span class="whoop-legend-item"><span class="whoop-zone z-warn"></span>Watch</span>
+          <span class="whoop-legend-item"><span class="whoop-zone z-bad"></span>High / Low</span>
+        </div>
+
+        <div id="whoopVerdict" class="whoop-verdict" style="display:none">
+          <div class="whoop-verdict-head">
+            <span class="whoop-verdict-eyebrow">Today's call</span>
+            <span id="whoopVerdictBadge" class="whoop-verdict-badge"></span>
+          </div>
+          <div id="whoopVerdictHeadline" class="whoop-verdict-headline"></div>
+          <div id="whoopVerdictReasons" class="whoop-verdict-reasons"></div>
+          <div id="whoopVerdictAvoid" class="whoop-verdict-avoid" style="display:none">
+            <span class="whoop-verdict-avoid-label">Avoid today:</span> <span id="whoopVerdictAvoidText"></span>
+          </div>
+        </div>
+
+        <button id="whoopDisconnectBtn" class="whoop-disconnect-btn" type="button">Disconnect</button>
       </div>
     </div>
   </div>
+
   <script>
   (function () {
-    const KEY = 'whoop_tokens_v1';
+    'use strict';
+
+    // ---- Config (Client ID is public; the secret lives only in Vercel env vars) ----
     const CLIENT_ID = '5dbf0ac4-66d8-4851-9c0f-faccf119aba9';
     const REDIRECT  = window.location.origin + '/api/whoop-callback';
     const SCOPES    = 'read:recovery read:sleep read:workout read:cycles read:profile read:body_measurement offline';
-    function loadTokens() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
-    function saveTokens(t) { try { localStorage.setItem(KEY, JSON.stringify(t)); } catch {} }
-    function clearTokens() { try { localStorage.removeItem(KEY); } catch {} }
+    const KEY       = 'whoop_tokens_v1';   // { access, refresh, expires }
+    const CACHE_KEY = 'whoop_cache_v1';    // last snapshot, so the card paints instantly
+    const RING_C    = 2 * Math.PI * 96;
+    const AUTO_REFRESH_MS = 15 * 60 * 1000;
+
+    const $ = (id) => document.getElementById(id);
+    class AuthError extends Error {}
+
+    // ---- Storage ----
+    function readJSON(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+    function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    const loadTokens = () => readJSON(KEY);
+    const saveTokens = (t) => writeJSON(KEY, t);
+    function clearAll() { try { localStorage.removeItem(KEY); localStorage.removeItem(CACHE_KEY); } catch (e) {} }
+
+    // ---- Tokens handed back by /api/whoop-callback in the URL hash ----
     if (location.hash && location.hash.indexOf('whoop_access') !== -1) {
       const h = new URLSearchParams(location.hash.slice(1));
       const access = h.get('whoop_access'), refresh = h.get('whoop_refresh');
-      const expires = Number(h.get('whoop_expires')) || (Date.now() + 3500*1000);
-      if (access) { saveTokens({ access, refresh, expires }); history.replaceState(null, '', location.pathname + location.search); }
+      const expires = Number(h.get('whoop_expires')) || (Date.now() + 3500 * 1000);
+      if (access) saveTokens({ access, refresh, expires });
+      history.replaceState(null, '', location.pathname + location.search);
     }
-    const dEl = document.getElementById('whoopDisconnected');
-    const cEl = document.getElementById('whoopConnected');
-    const errEl = document.getElementById('whoopErr');
-    document.getElementById('whoopConnectBtn').addEventListener('click', () => {
-      const url = 'https://api.prod.whoop.com/oauth/oauth2/auth'
+
+    // ---- Network ----
+    let refreshing = null;
+    function refreshToken(t) {
+      if (!t || !t.refresh) return Promise.reject(new AuthError('Session expired — reconnect WHOOP'));
+      if (!refreshing) {
+        refreshing = (async () => {
+          const r = await fetch('/api/whoop-refresh', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ refresh_token: t.refresh }),
+          });
+          let j = {};
+          try { j = await r.json(); } catch (e) {}
+          if (!j.access_token) {
+            // A rejected refresh token means the login is gone; anything else is transient.
+            if (/invalid|expired|revoked|unauthori/i.test(j.error || '')) throw new AuthError('Session expired — reconnect WHOOP');
+            throw new Error(j.error || ('refresh failed (' + r.status + ')'));
+          }
+          const next = { access: j.access_token, refresh: j.refresh_token || t.refresh, expires: Date.now() + (j.expires_in || 3500) * 1000 };
+          saveTokens(next);
+          return next;
+        })().finally(() => { refreshing = null; });
+      }
+      return refreshing;
+    }
+
+    async function validTokens() {
+      const t = loadTokens();
+      if (!t || !t.access) throw new AuthError('Not connected');
+      if (t.expires && Date.now() > t.expires - 60000) return refreshToken(t);
+      return t;
+    }
+
+    async function whoopFetch(path, params) {
+      const qs = new URLSearchParams(params || {});
+      qs.set('path', path);
+      const url = '/api/whoop-data?' + qs.toString();
+      let t = await validTokens();
+      let r = await fetch(url, { headers: { 'Authorization': 'Bearer ' + t.access, 'Accept': 'application/json' } });
+      if (r.status === 401) {
+        t = await refreshToken(t);
+        r = await fetch(url, { headers: { 'Authorization': 'Bearer ' + t.access, 'Accept': 'application/json' } });
+        if (r.status === 401) throw new AuthError('WHOOP rejected the session — reconnect');
+      }
+      if (!r.ok) throw new Error('WHOOP ' + r.status + ' on ' + path);
+      return r.json();
+    }
+
+    // ---- Data → snapshot ----
+    function baseline(values) {
+      const v = values.filter((x) => typeof x === 'number' && isFinite(x));
+      if (v.length < 5) return null;
+      const mean = v.reduce((a, b) => a + b, 0) / v.length;
+      const sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / v.length) || 1e-6;
+      return { mean, sd };
+    }
+
+    async function fetchSnapshot() {
+      const soft = (p) => p.catch((e) => { if (e instanceof AuthError) throw e; console.error('[whoop]', e.message); return null; });
+      const [rec, slp, cyc] = await Promise.all([
+        soft(whoopFetch('/recovery', { limit: 25 })),
+        soft(whoopFetch('/activity/sleep', { limit: 25 })),
+        soft(whoopFetch('/cycle', { limit: 1 })),
+      ]);
+      if (!rec && !slp && !cyc) throw new Error("Couldn't reach WHOOP — check the Vercel env vars");
+
+      const allRecs = (rec && rec.records) || [];
+      const recs = allRecs.filter((r) => r.score_state === 'SCORED' && r.score);
+      const sleeps = ((slp && slp.records) || []).filter((s) => !s.nap && s.score_state === 'SCORED' && s.score);
+      const cycle = ((cyc && cyc.records) || [])[0] || null;
+
+      const latest = recs[0] || null;
+      const sleep = (latest && sleeps.find((s) => s.id === latest.sleep_id)) || sleeps[0] || null;
+      const past = recs.slice(1);
+      const pastSleeps = sleeps.filter((s) => s !== sleep);
+
+      const snap = {
+        fetchedAt: Date.now(),
+        pending: !!(allRecs[0] && allRecs[0].score_state === 'PENDING_SCORE'),
+        calibrating: !!(latest && latest.score.user_calibrating),
+        recovery: latest ? Math.round(latest.score.recovery_score) : null,
+        hrv: latest ? latest.score.hrv_rmssd_milli : null,
+        rhr: latest ? latest.score.resting_heart_rate : null,
+        spo2: latest ? latest.score.spo2_percentage : null,
+        skin: latest ? latest.score.skin_temp_celsius : null,
+        base: {
+          hrv: baseline(past.map((r) => r.score.hrv_rmssd_milli)),
+          rhr: baseline(past.map((r) => r.score.resting_heart_rate)),
+          skin: baseline(past.map((r) => r.score.skin_temp_celsius)),
+          resp: baseline(pastSleeps.map((s) => s.score.respiratory_rate)),
+        },
+        sleep: null,
+        strain: null,
+      };
+      if (sleep) {
+        const st = sleep.score.stage_summary || {};
+        const need = sleep.score.sleep_needed || {};
+        const needMs = (need.baseline_milli || 0) + (need.need_from_sleep_debt_milli || 0)
+          + (need.need_from_recent_strain_milli || 0) - (need.need_from_recent_nap_milli || 0);
+        snap.sleep = {
+          performance: sleep.score.sleep_performance_percentage,
+          efficiency: sleep.score.sleep_efficiency_percentage,
+          resp: sleep.score.respiratory_rate,
+          inBed: st.total_in_bed_time_milli || 0,
+          awake: st.total_awake_time_milli || 0,
+          light: st.total_light_sleep_time_milli || 0,
+          deep: st.total_slow_wave_sleep_time_milli || 0,
+          rem: st.total_rem_sleep_time_milli || 0,
+          needMs: needMs > 0 ? needMs : null,
+        };
+      }
+      if (cycle && cycle.score && cycle.score.strain != null) {
+        snap.strain = { value: cycle.score.strain, live: !cycle.end };
+      }
+      return snap;
+    }
+
+    // ---- Zones ----
+    function recoveryZone(p) {
+      if (p == null) return { color: 'rgba(255,255,255,0.3)', name: '—' };
+      if (p >= 67) return { color: '#6BE3A4', name: 'Green — primed' };
+      if (p >= 34) return { color: '#F2C063', name: 'Yellow — steady' };
+      return { color: '#FF6B6B', name: 'Red — run down' };
+    }
+    function zByBaseline(v, base, higherIsBetter) {
+      if (v == null || !base) return '';
+      let z = (v - base.mean) / base.sd;
+      if (!higherIsBetter) z = -z;
+      if (z >= 0.75) return 'z-good';
+      if (z >= -0.75) return 'z-norm';
+      if (z >= -1.5) return 'z-warn';
+      return 'z-bad';
+    }
+    function zByDeviation(v, base, warnAt, badAt) {
+      if (v == null || !base) return '';
+      const d = Math.abs(v - base.mean);
+      return d >= badAt ? 'z-bad' : d >= warnAt ? 'z-warn' : 'z-norm';
+    }
+    function sleepZone(p) {
+      if (p == null) return '';
+      return p >= 85 ? 'z-good' : p >= 70 ? 'z-norm' : p >= 50 ? 'z-warn' : 'z-bad';
+    }
+    function spo2Zone(v) {
+      if (v == null) return '';
+      return v >= 95 ? 'z-good' : v >= 92 ? 'z-warn' : 'z-bad';
+    }
+    function strainTarget(recovery) {
+      if (recovery == null) return null;
+      return recovery >= 67 ? [14, 18] : recovery >= 34 ? [10, 14] : [0, 10];
+    }
+    function strainZone(strain, recovery) {
+      const t = strainTarget(recovery);
+      if (strain == null || !t) return '';
+      return strain > t[1] + 2 ? 'z-bad' : strain > t[1] ? 'z-warn' : 'z-norm';
+    }
+
+    // ---- Formatting ----
+    function fmtDur(ms) {
+      if (!ms) return '—';
+      const m = Math.round(ms / 60000);
+      return Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm';
+    }
+    function fmtAgo(ts) {
+      const s = Math.round((Date.now() - ts) / 1000);
+      if (s < 60) return 'just now';
+      if (s < 3600) return Math.floor(s / 60) + 'm ago';
+      if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+      return Math.floor(s / 86400) + 'd ago';
+    }
+    function signed(n, digits) {
+      return (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(digits);
+    }
+    function setZone(id, cls) { $(id).className = 'whoop-zone' + (cls ? ' ' + cls : ''); }
+
+    // ---- Today's call ----
+    function buildVerdict(s) {
+      if (s.recovery == null) return null;
+      const reasons = [], avoid = [];
+      let level = s.recovery >= 67 ? 2 : s.recovery >= 34 ? 1 : 0; // 2 go · 1 moderate · 0 rest
+
+      reasons.push('Recovery is ' + s.recovery + '% (' + recoveryZone(s.recovery).name.split(' — ')[0].toLowerCase() + ').');
+      if (s.hrv != null && s.base.hrv) {
+        const pct = Math.round((s.hrv / s.base.hrv.mean - 1) * 100);
+        reasons.push('HRV ' + Math.round(s.hrv) + ' ms is ' + (pct >= 0 ? pct + '% above' : Math.abs(pct) + '% below') + ' your usual ' + Math.round(s.base.hrv.mean) + ' ms.');
+      }
+      if (s.rhr != null && s.base.rhr) {
+        const d = s.rhr - s.base.rhr.mean;
+        if (Math.abs(d) >= 2) reasons.push('Resting HR is ' + signed(d, 0) + ' bpm vs your norm.');
+      }
+      if (s.sleep) {
+        const slept = s.sleep.inBed - s.sleep.awake;
+        if (s.sleep.needMs && s.sleep.needMs - slept > 45 * 60000) {
+          reasons.push('You slept ' + fmtDur(slept) + ' against a need of ' + fmtDur(s.sleep.needMs) + '.');
+          if (level === 2) level = 1;
+        } else if (s.sleep.needMs) {
+          reasons.push('Sleep covered your need (' + fmtDur(slept) + ').');
+        } else {
+          reasons.push('Slept ' + fmtDur(slept) + ' at ' + Math.round(s.sleep.performance) + '% performance.');
+        }
+      }
+      // Illness signals override the score.
+      const skinUp = s.skin != null && s.base.skin && (s.skin - s.base.skin.mean) >= 0.8;
+      const respUp = s.sleep && s.sleep.resp != null && s.base.resp && (s.sleep.resp - s.base.resp.mean) >= 1.5;
+      if (skinUp) reasons.push('Skin temp is ' + signed(s.skin - s.base.skin.mean, 1) + '°C above baseline.');
+      if (respUp) reasons.push('Breathing rate is ' + signed(s.sleep.resp - s.base.resp.mean, 1) + ' rpm above your usual overnight.');
+      if (skinUp && respUp) level = 0;
+      else if ((skinUp || respUp) && level === 2) level = 1;
+
+      const t = strainTarget(level === 2 ? 70 : level === 1 ? 50 : 10);
+      let badge, color, headline;
+      if (level === 2) {
+        badge = 'Go'; color = '#6BE3A4';
+        headline = 'Good day to push — heavy lifts or hard intervals are fair game. Aim for strain ' + t[0] + '–' + t[1] + '.';
+      } else if (level === 1) {
+        badge = 'Moderate'; color = '#F2C063';
+        headline = 'Train, but keep it controlled — technique work, moderate volume, Zone 2. Aim for strain ' + t[0] + '–' + t[1] + '.';
+        avoid.push('max-effort sets', 'long HIIT sessions');
+      } else {
+        badge = 'Rest'; color = '#FF6B6B';
+        headline = (skinUp && respUp)
+          ? 'Your body may be fighting something — rest, hydrate, and get to bed early.'
+          : 'Recovery day — walking, mobility, or light Zone 1. Keep strain under ' + t[1] + '.';
+        avoid.push('heavy lifting', 'intervals', 'alcohol', 'late nights');
+      }
+      if (s.strain && s.strain.live && s.strain.value > t[1]) {
+        reasons.push('You are already at ' + s.strain.value.toFixed(1) + ' strain — above today\'s target.');
+      }
+      return { badge, color, headline, reasons, avoid };
+    }
+
+    // ---- Render ----
+    function showConnected(on) {
+      $('whoopDisconnected').style.display = on ? 'none' : '';
+      $('whoopConnected').style.display = on ? '' : 'none';
+    }
+    function showErr(m) { const el = $('whoopErr'); el.textContent = m || ''; el.style.display = m ? 'block' : 'none'; }
+    function setAuthStatus(m, isError) {
+      const el = $('whoopAuthStatus');
+      el.textContent = m || '';
+      el.classList.toggle('is-error', !!isError);
+    }
+
+    function render(s) {
+      showConnected(true);
+      $('whoopCalibrating').style.display = s.calibrating ? '' : 'none';
+
+      // Ring
+      const z = recoveryZone(s.recovery);
+      const ring = $('whoopRecoveryRingFill');
+      ring.style.stroke = z.color;
+      ring.style.filter = s.recovery != null ? 'drop-shadow(0 0 10px ' + z.color + '66)' : 'none';
+      ring.style.strokeDashoffset = String(RING_C * (1 - (s.recovery || 0) / 100));
+      $('whoopRecoveryScore').textContent = s.recovery != null ? s.recovery + '%' : '—';
+      const label = $('whoopRecoveryLabel');
+      label.textContent = s.recovery != null ? z.name : (s.pending ? 'Scoring…' : 'No score yet');
+      label.style.color = s.recovery != null ? z.color : 'var(--text-tertiary)';
+
+      // Sleep stages
+      if (s.sleep && s.sleep.inBed > 0) {
+        const sl = s.sleep;
+        const total = (sl.rem + sl.deep + sl.light + sl.awake) || 1;
+        const pct = (v) => (v / total * 100).toFixed(1) + '%';
+        $('whoopStages').style.display = '';
+        $('whoopStageRem').style.width = pct(sl.rem);
+        $('whoopStageDeep').style.width = pct(sl.deep);
+        $('whoopStageLight').style.width = pct(sl.light);
+        $('whoopStageAwake').style.width = pct(sl.awake);
+        $('whoopStageRemTxt').textContent = fmtDur(sl.rem);
+        $('whoopStageDeepTxt').textContent = fmtDur(sl.deep);
+        $('whoopStageLightTxt').textContent = fmtDur(sl.light);
+        $('whoopStageAwakeTxt').textContent = fmtDur(sl.awake);
+        $('whoopStagesMeta').textContent = fmtDur(sl.inBed) + ' in bed'
+          + (sl.efficiency != null ? ' · ' + Math.round(sl.efficiency) + '% eff' : '');
+      } else {
+        $('whoopStages').style.display = 'none';
+      }
+
+      // Stats
+      $('whoopSleepScore').textContent = s.sleep && s.sleep.performance != null ? Math.round(s.sleep.performance) + '%' : '—';
+      $('whoopSleepDuration').textContent = s.sleep ? fmtDur(s.sleep.inBed - s.sleep.awake) : '—';
+      setZone('whoopZoneSleep', sleepZone(s.sleep && s.sleep.performance));
+
+      const t = strainTarget(s.recovery);
+      $('whoopStrain').textContent = s.strain ? s.strain.value.toFixed(1) : '—';
+      $('whoopStrainDay').textContent = s.strain
+        ? (s.strain.live ? 'today' : 'last cycle') + (t ? ' · aim ' + t[0] + '–' + t[1] : '')
+        : 'today';
+      setZone('whoopZoneStrain', strainZone(s.strain && s.strain.value, s.recovery));
+
+      $('whoopHrv').textContent = s.hrv != null ? Math.round(s.hrv) : '—';
+      $('whoopHrvSub').textContent = s.base.hrv ? 'ms · avg ' + Math.round(s.base.hrv.mean) : 'ms';
+      setZone('whoopZoneHrv', zByBaseline(s.hrv, s.base.hrv, true));
+
+      $('whoopRhr').textContent = s.rhr != null ? Math.round(s.rhr) : '—';
+      $('whoopRhrSub').textContent = s.base.rhr ? 'bpm · avg ' + Math.round(s.base.rhr.mean) : 'bpm';
+      setZone('whoopZoneRhr', zByBaseline(s.rhr, s.base.rhr, false));
+
+      // Biomarkers
+      const resp = s.sleep ? s.sleep.resp : null;
+      $('whoopBio').style.display = (s.skin != null || s.spo2 != null || resp != null) ? '' : 'none';
+      $('whoopSkinTemp').textContent = s.skin != null
+        ? (s.base.skin ? signed(s.skin - s.base.skin.mean, 1) + '°C' : s.skin.toFixed(1) + '°C')
+        : '—';
+      setZone('whoopZoneSkin', zByDeviation(s.skin, s.base.skin, 0.5, 1.0));
+      $('whoopSpo2').textContent = s.spo2 != null ? s.spo2.toFixed(1) + '%' : '—';
+      setZone('whoopZoneSpo2', spo2Zone(s.spo2));
+      $('whoopResp').textContent = resp != null ? resp.toFixed(1) + ' rpm' : '—';
+      setZone('whoopZoneResp', zByDeviation(resp, s.base.resp, 1.0, 2.0));
+
+      // Today's call
+      const v = buildVerdict(s);
+      if (v) {
+        $('whoopVerdict').style.display = '';
+        $('whoopVerdict').style.borderLeftColor = v.color;
+        const badge = $('whoopVerdictBadge');
+        badge.textContent = v.badge;
+        badge.style.color = v.color;
+        badge.style.borderColor = v.color + '66';
+        badge.style.background = v.color + '1A';
+        $('whoopVerdictHeadline').textContent = v.headline;
+        const box = $('whoopVerdictReasons');
+        box.innerHTML = '';
+        v.reasons.forEach((r) => { const d = document.createElement('div'); d.textContent = r; box.appendChild(d); });
+        $('whoopVerdictAvoid').style.display = v.avoid.length ? '' : 'none';
+        $('whoopVerdictAvoidText').textContent = v.avoid.join(', ');
+      } else {
+        $('whoopVerdict').style.display = 'none';
+      }
+      renderUpdated(s);
+    }
+
+    function renderUpdated(s) {
+      const stale = Date.now() - s.fetchedAt > 60 * 60 * 1000;
+      $('whoopLiveTag').classList.toggle('is-stale', stale);
+      $('whoopLiveText').textContent = stale ? 'cached' : 'live';
+      $('whoopUpdated').textContent = 'updated ' + fmtAgo(s.fetchedAt);
+    }
+
+    // ---- Refresh ----
+    let loading = false;
+    async function refresh() {
+      if (loading || !loadTokens()) return;
+      loading = true;
+      $('whoopRefreshBtn').classList.add('is-spinning');
+      try {
+        const snap = await fetchSnapshot();
+        writeJSON(CACHE_KEY, snap);
+        showErr('');
+        render(snap);
+      } catch (e) {
+        if (e instanceof AuthError) {
+          clearAll();
+          showConnected(false);
+          setAuthStatus(e.message, true);
+        } else {
+          showErr("Couldn't refresh: " + e.message);
+          const c = readJSON(CACHE_KEY);
+          if (c) renderUpdated(c); else $('whoopUpdated').textContent = 'not loaded';
+        }
+      } finally {
+        loading = false;
+        $('whoopRefreshBtn').classList.remove('is-spinning');
+      }
+    }
+
+    // ---- Wiring ----
+    $('whoopConnectBtn').addEventListener('click', () => {
+      const a = new Uint8Array(12);
+      crypto.getRandomValues(a);
+      const state = Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
+      setAuthStatus('Opening WHOOP…');
+      location.href = 'https://api.prod.whoop.com/oauth/oauth2/auth'
         + '?client_id=' + encodeURIComponent(CLIENT_ID)
         + '&redirect_uri=' + encodeURIComponent(REDIRECT)
         + '&response_type=code'
         + '&scope=' + encodeURIComponent(SCOPES)
-        + '&state=' + Math.random().toString(36).slice(2);
-      location.href = url;
+        + '&state=' + state;
     });
-    document.getElementById('whoopDisconnectBtn').addEventListener('click', () => { clearTokens(); render(); });
-    document.getElementById('whoopRefreshBtn').addEventListener('click', async (e) => {
-      e.currentTarget.classList.add('is-spinning');
-      try { await loadData(); } finally { setTimeout(() => e.currentTarget && e.currentTarget.classList.remove('is-spinning'), 600); }
-    });
-    function showErr(m) { errEl.textContent = m || ''; errEl.style.display = m ? 'block' : 'none'; }
-    async function refreshToken(t) {
-      if (!t.refresh) return null;
-      try {
-        const r = await fetch('/api/whoop-refresh', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ refresh_token: t.refresh }) });
-        const j = await r.json();
-        if (j.access_token) { const next = { access: j.access_token, refresh: j.refresh_token || t.refresh, expires: Date.now() + (j.expires_in||3500)*1000 }; saveTokens(next); return next; }
-      } catch {} return null;
-    }
-    async function whoopFetch(path, t) {
-      const [p, qs] = path.split('?');
-      const params = new URLSearchParams(qs || ''); params.set('path', p);
-      const r = await fetch('/api/whoop-data?' + params.toString(), { headers: { 'Authorization': 'Bearer ' + t.access, 'Accept':'application/json' } });
-      if (r.status === 401) { const n = await refreshToken(t); if (n) return whoopFetch(path, n); throw new Error('unauthorized'); }
-      if (!r.ok) throw new Error('WHOOP ' + r.status + ': ' + (await r.text()));
-      return await r.json();
-    }
-    function fmtMins(ms) { const m = Math.round(ms/60000); const h = Math.floor(m/60); return h + 'h ' + String(m%60).padStart(2,'0') + 'm'; }
-    async function loadData() {
-      let t = loadTokens(); if (!t) return;
-      if (t.expires && Date.now() > t.expires - 60000) { const n = await refreshToken(t); if (n) t = n; }
+    $('whoopRefreshBtn').addEventListener('click', refresh);
+    $('whoopDisconnectBtn').addEventListener('click', () => {
+      if (!confirm('Disconnect WHOOP on this device?')) return;
+      clearAll();
       showErr('');
-      try {
-        const [rec, sleep, cycle] = await Promise.all([
-          whoopFetch('/recovery?limit=1', t).catch((e)=>{console.error('[whoop] /recovery:', e.message); return null;}),
-          whoopFetch('/activity/sleep?limit=1', t).catch((e)=>{console.error('[whoop] /sleep:', e.message); return null;}),
-          whoopFetch('/cycle?limit=1', t).catch((e)=>{console.error('[whoop] /cycle:', e.message); return null;}),
-        ]);
-        const r = rec && rec.records && rec.records[0] && rec.records[0].score;
-        if (r) {
-          document.getElementById('whoopRecovery').textContent = Math.round(r.recovery_score||0) + '%';
-          document.getElementById('whoopHrv').textContent = Math.round(r.hrv_rmssd_milli||0);
-          document.getElementById('whoopRhr').textContent = Math.round(r.resting_heart_rate||0);
-          document.getElementById('whoopRecoverySub').textContent = r.recovery_score>=67?'high recovery':r.recovery_score>=34?'moderate':'low';
-        }
-        const s = sleep && sleep.records && sleep.records[0];
-        if (s && s.score && s.score.stage_summary) {
-          const ss = s.score.stage_summary;
-          const total = (ss.total_in_bed_time_milli||0) - (ss.total_awake_time_milli||0);
-          document.getElementById('whoopSleep').textContent = fmtMins(total);
-          document.getElementById('whoopSleepSub').textContent = Math.round(s.score.sleep_performance_percentage||0) + '% perf';
-          document.getElementById('whoopResp').textContent = (s.score.respiratory_rate||0).toFixed(1);
-        }
-        const c = cycle && cycle.records && cycle.records[0] && cycle.records[0].score;
-        if (c && c.strain != null) document.getElementById('whoopStrain').textContent = c.strain.toFixed(1);
-      } catch (e) { showErr(e.message || String(e)); }
+      setAuthStatus('');
+      showConnected(false);
+    });
+
+    // ---- Boot ----
+    if (!loadTokens()) {
+      showConnected(false);
+    } else {
+      const cached = readJSON(CACHE_KEY);
+      if (cached) render(cached); else showConnected(true);
+      refresh();
     }
-    function render() {
-      const t = loadTokens();
-      if (t && t.access) { dEl.style.display='none'; cEl.style.display=''; loadData(); }
-      else { dEl.style.display=''; cEl.style.display='none'; }
-    }
-    render();
+    setInterval(() => { const c = readJSON(CACHE_KEY); if (c && loadTokens()) renderUpdated(c); }, 60 * 1000);
+    setInterval(refresh, AUTO_REFRESH_MS);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      const c = readJSON(CACHE_KEY);
+      if (!c || Date.now() - c.fetchedAt > 5 * 60 * 1000) refresh();
+    });
   })();
   </script>
   <div class="section-title">Daily Stack</div>

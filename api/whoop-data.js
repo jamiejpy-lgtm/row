@@ -2,6 +2,7 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+  res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'method not allowed' });
   const auth = req.headers.authorization || '';
@@ -13,13 +14,12 @@ export default async function handler(req, res) {
     if (k !== 'path') fwd.set(k, String(v));
   }
   const qs = fwd.toString();
-  const base = path.startsWith('/cycle')
-    ? 'https://api.prod.whoop.com/developer/v1'
-    : 'https://api.prod.whoop.com/developer/v2';
+  const base = 'https://api.prod.whoop.com/developer/v2';
   const url = base + path + (qs ? '?' + qs : '');
   try {
     const r = await fetch(url, {
       headers: { 'Authorization': auth, 'Accept': 'application/json' },
+      cache: 'no-store',
     });
     const text = await r.text();
     res.status(r.status).setHeader('Content-Type', 'application/json');

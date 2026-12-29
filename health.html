@@ -794,10 +794,11 @@ main {
       qs.set('path', path);
       const url = '/api/whoop-data?' + qs.toString();
       let t = await validTokens();
-      let r = await fetch(url, { headers: { 'Authorization': 'Bearer ' + t.access, 'Accept': 'application/json' } });
+      const get = (tok) => fetch(url, { cache: 'no-store', headers: { 'Authorization': 'Bearer ' + tok.access, 'Accept': 'application/json' } });
+      let r = await get(t);
       if (r.status === 401) {
         t = await refreshToken(t);
-        r = await fetch(url, { headers: { 'Authorization': 'Bearer ' + t.access, 'Accept': 'application/json' } });
+        r = await get(t);
         if (r.status === 401) throw new AuthError('WHOOP rejected the session — reconnect');
       }
       if (!r.ok) throw new Error('WHOOP ' + r.status + ' on ' + path);
@@ -832,8 +833,11 @@ main {
       const past = recs.slice(1);
       const pastSleeps = sleeps.filter((s) => s !== sleep);
 
+      const stamps = [cycle, allRecs[0], sleep].filter(Boolean)
+        .map((x) => Date.parse(x.updated_at || x.created_at || '')).filter((n) => isFinite(n));
       const snap = {
         fetchedAt: Date.now(),
+        dataAt: stamps.length ? Math.max.apply(null, stamps) : null,
         pending: !!(allRecs[0] && allRecs[0].score_state === 'PENDING_SCORE'),
         calibrating: !!(latest && latest.score.user_calibrating),
         recovery: latest ? Math.round(latest.score.recovery_score) : null,
@@ -1091,7 +1095,10 @@ main {
       const stale = Date.now() - s.fetchedAt > 60 * 60 * 1000;
       $('whoopLiveTag').classList.toggle('is-stale', stale);
       $('whoopLiveText').textContent = stale ? 'cached' : 'live';
-      $('whoopUpdated').textContent = 'updated ' + fmtAgo(s.fetchedAt);
+      $('whoopUpdated').textContent = s.dataAt
+        ? 'WHOOP synced ' + fmtAgo(s.dataAt) + ' · checked ' + fmtAgo(s.fetchedAt)
+        : 'checked ' + fmtAgo(s.fetchedAt);
+      $('whoopUpdated').title = s.dataAt ? 'Last WHOOP data: ' + new Date(s.dataAt).toLocaleString() : '';
     }
 
     // ---- Refresh ----

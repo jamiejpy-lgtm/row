@@ -554,6 +554,7 @@ main {
     .whoop-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 14px; padding: 10px 12px; background: rgba(255,255,255,0.02); border-radius: 999px; border: 1px solid var(--border-soft); }
     .whoop-legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.04em; }
     .whoop-legend-item .whoop-zone { position: static; display: inline-block; }
+    .whoop-times { margin-top: 10px; text-align: center; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-tertiary); line-height: 1.6; }
 
     /* Today's call */
     .whoop-verdict { margin-top: 18px; padding: 16px 18px; background: rgba(255,255,255,0.025); border: 1px solid var(--border-soft); border-left: 2px solid rgba(255,255,255,0.40); border-radius: 0 12px 12px 0; }
@@ -707,6 +708,8 @@ main {
           <span class="whoop-legend-item"><span class="whoop-zone z-bad"></span>High / Low</span>
         </div>
 
+        <div id="whoopTimes" class="whoop-times"></div>
+
         <div id="whoopVerdict" class="whoop-verdict" style="display:none">
           <div class="whoop-verdict-head">
             <span class="whoop-verdict-eyebrow">Today's call</span>
@@ -838,6 +841,11 @@ main {
       const snap = {
         fetchedAt: Date.now(),
         dataAt: stamps.length ? Math.max.apply(null, stamps) : null,
+        times: {
+          strain: cycle ? (cycle.updated_at || null) : null,
+          recovery: allRecs[0] ? (allRecs[0].updated_at || allRecs[0].created_at || null) : null,
+          sleepEnd: sleep ? (sleep.end || null) : null,
+        },
         pending: !!(allRecs[0] && allRecs[0].score_state === 'PENDING_SCORE'),
         calibrating: !!(latest && latest.score.user_calibrating),
         recovery: latest ? Math.round(latest.score.recovery_score) : null,
@@ -1088,7 +1096,21 @@ main {
       } else {
         $('whoopVerdict').style.display = 'none';
       }
+      renderTimes(s);
       renderUpdated(s);
+    }
+
+    function renderTimes(s) {
+      const tm = s.times || {};
+      const fmt = (iso) => {
+        const d = new Date(iso);
+        if (!iso || isNaN(d)) return '—';
+        const today = new Date().toDateString() === d.toDateString();
+        return (today ? '' : d.toLocaleDateString([], { weekday: 'short' }) + ' ')
+          + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      };
+      $('whoopTimes').textContent = 'From WHOOP: strain ' + fmt(tm.strain)
+        + ' · recovery ' + fmt(tm.recovery) + ' · sleep ended ' + fmt(tm.sleepEnd);
     }
 
     function renderUpdated(s) {

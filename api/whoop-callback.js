@@ -4,10 +4,12 @@ export default async function handler(req, res) {
   if (!code) return res.status(400).send('Missing code parameter.');
   const clientId     = process.env.WHOOP_CLIENT_ID;
   const clientSecret = process.env.WHOOP_CLIENT_SECRET;
-  const redirectUri  = process.env.WHOOP_REDIRECT_URI;
+  // Public value (it's registered in the WHOOP dashboard), so a default here is safe.
+  // Must match the WHOOP Redirect URL exactly. An env var still overrides it.
+  const redirectUri  = process.env.WHOOP_REDIRECT_URI || 'https://row-nu-livid.vercel.app/api/whoop-callback';
   if (!clientId || !clientSecret || !redirectUri) {
     // Names only — never echo the values.
-    const missing = ['WHOOP_CLIENT_ID', 'WHOOP_CLIENT_SECRET', 'WHOOP_REDIRECT_URI'].filter((k) => !process.env[k]);
+    const missing = ['WHOOP_CLIENT_ID', 'WHOOP_CLIENT_SECRET'].filter((k) => !process.env[k]);
     return res.status(500).send('Server not configured. Missing in this Vercel deployment: ' + missing.join(', ')
       + '. Add them under Project Settings > Environment Variables (Production), then redeploy.');
   }

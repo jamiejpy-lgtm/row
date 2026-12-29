@@ -10,7 +10,10 @@ export default async function handler(req, res) {
   if (!refresh) return res.status(400).json({ error: 'refresh_token required' });
   const clientId = process.env.WHOOP_CLIENT_ID;
   const clientSecret = process.env.WHOOP_CLIENT_SECRET;
-  if (!clientId || !clientSecret) return res.status(500).json({ error: 'server not configured' });
+  if (!clientId || !clientSecret) {
+    const missing = ['WHOOP_CLIENT_ID', 'WHOOP_CLIENT_SECRET'].filter((k) => !process.env[k]);
+    return res.status(500).json({ error: 'server not configured, missing: ' + missing.join(', ') });
+  }
   try {
     const form = new URLSearchParams({
       grant_type: 'refresh_token', refresh_token: refresh,

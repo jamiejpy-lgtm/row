@@ -6,7 +6,10 @@ export default async function handler(req, res) {
   const clientSecret = process.env.WHOOP_CLIENT_SECRET;
   const redirectUri  = process.env.WHOOP_REDIRECT_URI;
   if (!clientId || !clientSecret || !redirectUri) {
-    return res.status(500).send('Server not configured (missing WHOOP_* env vars).');
+    // Names only — never echo the values.
+    const missing = ['WHOOP_CLIENT_ID', 'WHOOP_CLIENT_SECRET', 'WHOOP_REDIRECT_URI'].filter((k) => !process.env[k]);
+    return res.status(500).send('Server not configured. Missing in this Vercel deployment: ' + missing.join(', ')
+      + '. Add them under Project Settings > Environment Variables (Production), then redeploy.');
   }
   try {
     const body = new URLSearchParams({
